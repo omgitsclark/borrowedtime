@@ -593,3 +593,7 @@ body.sheet-open { overflow: hidden; }
     border-radius: 12px;
     box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
 }
+
+.card-btn {
+    margin: 4px 0 16px;
+}
