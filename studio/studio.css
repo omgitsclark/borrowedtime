@@ -584,3 +584,12 @@ body.sheet-open { overflow: hidden; }
 }
 
 .history-row .small { display: block; }
+
+.card-preview img {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto 4px;
+    border-radius: 12px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+}

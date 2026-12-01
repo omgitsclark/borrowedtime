@@ -185,6 +185,13 @@ window.BTEditor = function (S) {
       h('p', { class: 'muted' }, 'Tap any outlined part to change it. Changes go live as soon as you save. ',
         h('a', { href: `/${page}`, target: '_blank', rel: 'noopener' }, 'Open the page ↗')),
       h('div', { class: 'preview-wrap' }, frame),
+      h('h2', null, 'Share'),
+      h('div', { class: 'section-list' },
+        h('button', { type: 'button', class: 'section-row', onclick: cardView },
+          h('span', { class: 'section-text' },
+            h('strong', null, 'Business card'),
+            h('span', { class: 'section-sum' }, 'A picture with a QR code to your page, to text or post')),
+          h('span', { class: 'chev', 'aria-hidden': 'true' }, '›'))),
       h('h2', null, 'Every part of the page'),
       h('div', { class: 'section-list' }, artistSections.map(sectionRow)),
       shopSections.length ? [
@@ -240,10 +247,10 @@ window.BTEditor = function (S) {
   }
 
   // A full-screen panel over the page. Returns { el, body, close }.
-  function overlay(title, { onCancel, action, cls = '' } = {}) {
+  function overlay(title, { onCancel, action, cls = '', cancelText = 'Cancel' } = {}) {
     const body = h('div', { class: 'sheet-body' });
     const heading = h('h2', { tabindex: '-1' }, title);
-    const cancel = h('button', { type: 'button', class: 'link sheet-cancel' }, 'Cancel');
+    const cancel = h('button', { type: 'button', class: 'link sheet-cancel' }, cancelText);
     const el = h('div', { class: `sheet ${cls}`, role: 'dialog', 'aria-modal': 'true', 'aria-label': title },
       h('div', { class: 'sheet-head' }, cancel, heading, action || h('span', { class: 'sheet-spacer' })),
       body);
@@ -762,6 +769,187 @@ window.BTEditor = function (S) {
       };
     },
   };
+
+  // ----- Business card -----
+
+  // The public page, never the portal. Always the real site, so a card made anywhere works.
+  const SITE = 'https://borrowedtimetattoomckinney.com';
+
+  function cardView() {
+    const c = info.content;
+    const files = new Set(info.photos.map(p => p.file));
+    // Their first hero photo that still exists, else their newest photo.
+    let photo = (c.fan.find(f => files.has(f.photo)) || {}).photo || (info.photos[0] || {}).file || null;
+    const url = `${SITE}/${info.artist.page}`;
+    const name = info.artist.name;
+    const slug = info.artist.page.replace(/\.html$/, '');
+    const msg = message();
+    const preview = h('div', { class: 'card-preview' }, h('p', { class: 'muted' }, 'Making your card…'));
+    const actions = h('div', { class: 'stack' });
+    let objectUrl = null;
+    const cleanup = () => { if (objectUrl) URL.revokeObjectURL(objectUrl); objectUrl = null; };
+    const sheet = overlay('Business card', { cancelText: 'Done', onCancel: close => { cleanup(); close(); } });
+
+    async function make() {
+      cleanup();
+      actions.replaceChildren();
+      msg.set('');
+      try {
+        const blob = await drawCard({ name, title: c.title, photo, url, instagram: c.instagram });
+        const fileName = `borrowed-time-${slug}-card.png`;
+        const file = new File([blob], fileName, { type: 'image/png' });
+        objectUrl = URL.createObjectURL(blob);
+        preview.replaceChildren(h('img', { src: objectUrl, alt: `Business card for ${name} with a QR code to ${url}` }));
+        const canShare = navigator.canShare && navigator.canShare({ files: [file] });
+        actions.replaceChildren(...[
+          canShare ? h('button', {
+            type: 'button',
+            class: 'btn',
+            onclick: () => navigator.share({ files: [file], title: `${name} at Borrowed Time` }).catch(() => {}),
+          }, 'Share card') : null,
+          h('a', { class: `btn ${canShare ? 'secondary' : ''}`, href: objectUrl, download: fileName }, 'Save picture'),
+          h('button', {
+            type: 'button',
+            class: 'btn secondary',
+            onclick: () => pickPhotos({ title: 'Photo for your card', photos: info.photos, onPick: p => { photo = p.file; make(); } }),
+          }, 'Use a different photo'),
+        ].filter(Boolean));
+      } catch (err) {
+        preview.replaceChildren();
+        msg.set('Couldn\'t make the card on this phone. Try again, or try another browser.');
+      }
+    }
+
+    sheet.body.append(
+      h('p', { class: 'muted small sheet-help' }, `The QR code opens ${url.replace('https://', '')}: your public page, where people can see your work and book.`),
+      preview, msg, actions);
+    make();
+  }
+
+  function loadImage(src) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = reject;
+      img.src = src;
+    });
+  }
+
+  // A 1080 x 1350 PNG (fits phone screens and Instagram): photo, name, QR code, link.
+  async function drawCard({ name, title, photo, url, instagram }) {
+    const fonts = ['600 80px Fraunces', '700 40px Inter', '600 40px Inter', '400 40px Inter'];
+    await Promise.race([Promise.all(fonts.map(f => document.fonts.load(f))), new Promise(r => setTimeout(r, 3000))]).catch(() => {});
+    const img = photo ? await loadImage(`/images/${photo}`).catch(() => null) : null;
+
+    const W = 1080, H = 1350, M = 56;
+    const canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = H;
+    const x = canvas.getContext('2d');
+    const sans = (weight, size) => `${weight} ${size}px Inter, -apple-system, "Segoe UI", Roboto, Arial, sans-serif`;
+    const serif = size => `600 ${size}px Fraunces, Georgia, serif`;
+    const round = (rx, ry, rw, rh, r) => {
+      x.beginPath();
+      x.moveTo(rx + r, ry);
+      x.arcTo(rx + rw, ry, rx + rw, ry + rh, r);
+      x.arcTo(rx + rw, ry + rh, rx, ry + rh, r);
+      x.arcTo(rx, ry + rh, rx, ry, r);
+      x.arcTo(rx, ry, rx + rw, ry, r);
+      x.closePath();
+    };
+    // Letter-spaced text (canvas letter-spacing isn't everywhere yet), shrunk to fit maxWidth.
+    const spaced = (text, cx, y, size, weight, gap, maxWidth) => {
+      let width;
+      do {
+        x.font = sans(weight, size);
+        width = [...text].reduce((s, ch) => s + x.measureText(ch).width, 0) + gap * (text.length - 1);
+        if (width > maxWidth) { size -= 1; gap = Math.max(1, gap - 0.3); }
+      } while (width > maxWidth && size > 14);
+      let left = cx - width / 2;
+      x.textAlign = 'left';
+      for (const ch of text) { x.fillText(ch, left, y); left += x.measureText(ch).width + gap; }
+      x.textAlign = 'center';
+    };
+    const fit = (text, font, size, maxWidth) => {
+      x.font = font(size);
+      while (x.measureText(text).width > maxWidth && size > 20) x.font = font(--size);
+    };
+
+    // Background
+    const bg = x.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#0a0a0a');
+    bg.addColorStop(0.45, '#1a1a1a');
+    bg.addColorStop(0.75, '#1e1e1e');
+    bg.addColorStop(1, '#0a0a0a');
+    x.fillStyle = bg;
+    x.fillRect(0, 0, W, H);
+
+    // Photo, cropped to fill, fading into the background at the bottom
+    const PH = 600;
+    x.save();
+    round(M, M, W - M * 2, PH, 28);
+    x.clip();
+    x.fillStyle = '#222';
+    x.fillRect(M, M, W - M * 2, PH);
+    if (img) {
+      const scale = Math.max((W - M * 2) / img.naturalWidth, PH / img.naturalHeight);
+      const dw = img.naturalWidth * scale, dh = img.naturalHeight * scale;
+      x.drawImage(img, M + (W - M * 2 - dw) / 2, M + (PH - dh) / 2, dw, dh);
+    }
+    const fade = x.createLinearGradient(0, M + PH * 0.45, 0, M + PH);
+    fade.addColorStop(0, 'rgba(10,10,10,0)');
+    fade.addColorStop(1, 'rgba(10,10,10,0.92)');
+    x.fillStyle = fade;
+    x.fillRect(M, M, W - M * 2, PH);
+    x.restore();
+
+    // Shop name and artist over the bottom of the photo
+    x.textAlign = 'center';
+    x.fillStyle = '#5CC3DE';
+    spaced('BORROWED TIME · McKINNEY, TX', W / 2, M + PH - 150, 26, 600, 5, W - M * 4);
+    x.fillStyle = '#ffffff';
+    fit(name, serif, 104, W - M * 4);
+    x.fillText(name, W / 2, M + PH - 40);
+
+    // What they do
+    x.fillStyle = '#d8d8d8';
+    spaced((title || 'Tattoo artist').toUpperCase(), W / 2, M + PH + 70, 28, 600, 4, W - M * 3);
+
+    // QR code on a white tile
+    const qr = qrcode(0, 'M');
+    qr.addData(url);
+    qr.make();
+    const n = qr.getModuleCount();
+    const TILE = 380, QUIET = 24;
+    const cell = Math.floor((TILE - QUIET * 2) / n);
+    const qrSize = cell * n;
+    const tileX = (W - TILE) / 2, tileY = M + PH + 110;
+    round(tileX, tileY, TILE, TILE, 24);
+    x.fillStyle = '#ffffff';
+    x.fill();
+    const ox = tileX + (TILE - qrSize) / 2, oy = tileY + (TILE - qrSize) / 2;
+    x.fillStyle = '#0a0a0a';
+    for (let r = 0; r < n; r++) for (let col = 0; col < n; col++) if (qr.isDark(r, col)) x.fillRect(ox + col * cell, oy + r * cell, cell, cell);
+
+    // Call to action and the link written out
+    let y = tileY + TILE + 62;
+    x.fillStyle = '#ffffff';
+    x.font = sans(600, 36);
+    x.fillText('Scan to see my work and book', W / 2, y);
+    y += 50;
+    x.fillStyle = '#5CC3DE';
+    fit(url.replace('https://', ''), s => sans(500, s), 30, W - M * 2);
+    x.fillText(url.replace('https://', ''), W / 2, y);
+    const handle = (instagram || '').match(/instagram\.com\/([^/?]+)/);
+    if (handle) {
+      y += 44;
+      x.fillStyle = '#b8b8b8';
+      x.font = sans(400, 28);
+      x.fillText(`Instagram @${handle[1]}`, W / 2, y);
+    }
+
+    return new Promise((resolve, reject) => canvas.toBlob(b => (b ? resolve(b) : reject(new Error('no image'))), 'image/png'));
+  }
 
   // ----- History -----
 
