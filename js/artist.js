@@ -179,10 +179,10 @@
         strip.appendChild(card);
       });
       // A static card with data-slot="N" moves to position N, so reviews can sit between photos.
-      statics.filter(c => c.dataset.slot).forEach(c => {
-        const at = strip.children[Number(c.dataset.slot)];
-        if (at && at !== c) strip.insertBefore(c, at);
-      });
+      // Take them all out first, then place them in slot order, so each lands exactly at its N.
+      const slotted = statics.filter(c => c.dataset.slot).sort((a, b) => a.dataset.slot - b.dataset.slot);
+      slotted.forEach(c => c.remove());
+      slotted.forEach(c => strip.insertBefore(c, strip.children[Number(c.dataset.slot)] || null));
     } else if (section && small && strip && !strip.children.length) {
       section.hidden = true;
     }

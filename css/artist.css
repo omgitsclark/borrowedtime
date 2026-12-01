@@ -245,3 +245,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Longer reviews get a smaller type size so they fit the same card height. */
+.review.long blockquote { font-size: clamp(16px, 1.45vw, 18.5px); line-height: 1.45; }
