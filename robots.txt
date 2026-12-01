@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /server/
+Disallow: /ops/
+Disallow: /tools/
+
+Sitemap: https://borrowedtimetattoomckinney.com/sitemap.xml

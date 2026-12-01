@@ -144,8 +144,11 @@
   };
 
   function build(g, artistId, featured) {
-    g.tags.forEach(t => { labels[t.id] = t.label; });
-    const all = g.photos.filter(p => p.artist === artistId);
+    // One malformed entry shouldn't take down the whole portfolio.
+    g.tags = (g.tags || []).filter(t => t && t.id);
+    g.tags.forEach(t => { labels[t.id] = t.label || t.id; });
+    const all = (g.photos || []).filter(p => p && p.file && p.artist === artistId);
+    all.forEach(p => { if (!Array.isArray(p.tags)) p.tags = []; });
     const small = all.length < SMALL;
     const counts = {};
     all.forEach(p => p.tags.forEach(t => { counts[t] = (counts[t] || 0) + 1; }));
@@ -169,7 +172,6 @@
       picks.forEach((p, i) => {
         const card = el('button', 'card');
         card.type = 'button';
-        card.setAttribute('aria-label', `View ${styleLabel(p) || 'tattoo'} larger`);
         const ph = el('div', 'ph');
         ph.appendChild(img(p.file, `${styleLabel(p)} tattoo`));
         card.appendChild(ph);
@@ -237,7 +239,6 @@
       list.slice(0, limit).forEach((p, i) => {
         const b = el('button', 'tile' + (list.length >= 6 && i % 9 === 0 ? ' big' : ''));
         b.type = 'button';
-        b.setAttribute('aria-label', `View ${styleLabel(p) || 'tattoo'} larger`);
         const mat = el('div', 'mat');
         const ph = el('div', 'ph');
         ph.appendChild(img(p.file, `${styleLabel(p)} tattoo`));

@@ -81,6 +81,10 @@ History: until 2026-11-20 the cron line ran a bare `git pull` as ec2-user with i
 
 Apache config: the site's vhosts are in `/etc/httpd/conf/httpd.conf` (port 80, redirects to https) and `/etc/httpd/conf/httpd-le-ssl.conf` (443). Folder listings are off for every site via `/etc/httpd/conf.d/zz-no-indexes.conf` (`Options -Indexes` on `/var/www/html`, added 2026-10-15), so a folder URL like `/images/dexter/` returns 403; `.git/` and other dot-folders are blocked by `conf.d/deny-hidden.conf`.
 
+`server/apache-portal.conf` also returns 404 for `/server/`, `/ops/`, `/tools/` and any `.md`, `.py` or `.sh` file, gzips text files, and sets caching: HTML and `gallery.json` are `no-cache` (always revalidated, so updates show at once), CSS and JS are cached for a year (so **always bump `?v=` when you change one**), and photos for a week.
+
+Search: `index.html` carries the shop's TattooParlor JSON-LD (address, phone, hours; keep it in step with the Location & Hours section). Every page has a canonical link on the bare domain `https://borrowedtimetattoomckinney.com/`. `sitemap.xml` lists the homepage, the artist pages and the gallery pages; add a new page there, and `robots.txt` points to it.
+
 ### Traffic Guard (bandwidth cap)
 `/etc/cron.d/traffic-guard` runs `/usr/local/bin/traffic-guard.sh` as root every 5 minutes. It adds up the server's network traffic (in + out) for the month in `/var/lib/traffic-guard/YYYY-MM` (bytes) and **stops Apache once the month passes 800 GB**, to stay under the Lightsail transfer allowance. Stopping Apache takes down every site on the box (borrowedtime, clarknavidad, ...), and nothing starts it again on its own, not even when the new month begins.
 - Usage so far this month: `sudo awk '{printf "%.1f GB\n", $1/1024^3}' /var/lib/traffic-guard/$(date +%Y-%m)`
