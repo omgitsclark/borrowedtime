@@ -74,6 +74,8 @@ window.BTEditor = function (S) {
 
   function go(tab) {
     app.tab = tab;
+    // Photo changes in the Photos tab change the page too, so fetch it fresh.
+    info = null;
     closeSheets();
     if (tab === 'photos') return S.photosView(app.artistId, app.asAdmin);
     if (tab === 'history') return historyView();
@@ -451,9 +453,17 @@ window.BTEditor = function (S) {
     },
 
     fan(c) {
-      const fan = c.fan.map(f => ({ ...f }));
-      // A deleted pick is filled in on the page with a newer photo; start from what exists.
       const files = new Set(info.photos.map(p => p.file));
+      // A deleted pick is filled in on the page with the newest unused photo (ones without a
+      // "before" first); start from what the page shows.
+      const fan = [];
+      for (const f of c.fan) if (files.has(f.photo) && !fan.some(o => o.photo === f.photo)) fan.push({ ...f });
+      for (const pass of [p => !p.before, () => true]) {
+        for (const p of info.photos) {
+          if (fan.length >= 3) break;
+          if (pass(p) && !fan.some(o => o.photo === p.file)) fan.push({ photo: p.file, label: (info.tags.find(t => t.id === p.tags[0]) || { label: 'Tattoo' }).label });
+        }
+      }
       const box = h('div', { class: 'rows' });
       function draw() {
         box.replaceChildren(...fan.map((f, i) => {
@@ -481,7 +491,9 @@ window.BTEditor = function (S) {
     },
 
     strip(c) {
-      const items = c.strip.map(s => ({ ...s }));
+      // Photos deleted since they were picked are left out.
+      const files = new Set(info.photos.map(p => p.file));
+      const items = c.strip.filter(s => s.type !== 'photo' || files.has(s.photo)).map(s => ({ ...s }));
       const list = h('div', { class: 'rows' });
       const extras = h('div', { class: 'actions' });
       const note = info.small
@@ -555,8 +567,9 @@ window.BTEditor = function (S) {
     },
 
     beforeAfter(c) {
-      const cards = c.beforeAfter.map(b => ({ id: b.id, photo: b.photo, title: b.title }));
       const withBefore = info.photos.filter(p => p.before);
+      // A card whose photo was deleted, or lost its "before" picture, can't stay.
+      const cards = c.beforeAfter.filter(b => withBefore.some(p => p.file === b.photo)).map(b => ({ id: b.id, photo: b.photo, title: b.title }));
       const box = h('div', { class: 'rows' });
       const add = h('button', { type: 'button', class: 'btn small' }, '+ Add a before/after');
       add.addEventListener('click', () => pickPhotos({
