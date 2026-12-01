@@ -33,7 +33,7 @@ function text(v, max, what, { required = true, multiline = false } = {}) {
 function list(v, max, what, min = 0) {
   if (!Array.isArray(v)) throw new PageError(`Bad ${what} list.`);
   if (v.length > max) throw new PageError(`Too many ${what} (${max} at most).`);
-  if (v.length < min) throw new PageError(`Add at least ${min} ${what}.`);
+  if (v.length < min) throw new PageError(min === 1 ? `Keep at least one ${what.replace(/s$/, '')}.` : `Add at least ${min} ${what}.`);
   return v.map(x => (x && typeof x === 'object' && !Array.isArray(x) ? x : {}));
 }
 
@@ -167,10 +167,15 @@ function applyChange(content, section, value, ctx, role) {
   else if (section === 'links') Object.assign(next, clean);
   else if (section === 'identity') Object.assign(next, clean);
   else next[section] = clean;
-  // Removing a before/after card, video or review also takes it out of the strip.
-  const exists = { beforeAfter: next.beforeAfter || [], video: next.videos || [], review: next.reviews || [] };
-  next.strip = (next.strip || []).filter(s => s.type === 'photo' || exists[s.type].some(x => x.id === s.id));
-  return next;
+  return dropMissingCards(next);
+}
+
+// Takes strip cards out whose before/after card, video or review no longer exists (after a
+// removal, or an undo that brings back an older strip).
+function dropMissingCards(content) {
+  const exists = { beforeAfter: content.beforeAfter || [], video: content.videos || [], review: content.reviews || [] };
+  content.strip = (content.strip || []).filter(s => s.type === 'photo' || (exists[s.type] || []).some(x => x.id === s.id));
+  return content;
 }
 
 // The parts of an artist's content a section covers, for history and undo.
@@ -211,6 +216,12 @@ function render(doc, gallery, artistId) {
     }
     return `<b>${esc(s.value)}</b>`;
   };
+
+  // An automatic count of zero ("0 convention awards") reads as a flaw, so it's left out.
+  const autoCount = v => (v === 'count:all' ? photos.length
+    : v === 'count:awards' ? (c.awards || []).length
+      : v.startsWith('count:tag:') ? counts[v.slice('count:tag:'.length)] || 0 : null);
+  const shownStats = (c.stats || []).filter(s => autoCount(s.value) !== 0);
 
   // Hero photos fall back to the artist's newest ones if a pick was deleted.
   const fan = [];
@@ -353,7 +364,7 @@ ${menu}
       <h1 data-edit="intro">${h1}</h1>
       <p class="lede" data-edit="intro">${esc(c.lede)}</p>
       <div class="stats" data-edit="stats">
-${(c.stats || []).map(s => `        <div class="stat">${statValue(s)}<span>${esc(s.label)}</span></div>`).join('\n')}
+${shownStats.map(s => `        <div class="stat">${statValue(s)}<span>${esc(s.label)}</span></div>`).join('\n')}
       </div>
       <div class="actions">
         <a class="btn btn-primary" href="${book}" target="_blank" rel="noopener">Book a session →</a>
@@ -453,4 +464,4 @@ BTArtist({ artist: ${JSON.stringify(artistId)}, featured: ${JSON.stringify(featu
 `;
 }
 
-module.exports = { PageError, ARTIST_SECTIONS, ADMIN_SECTIONS, applyChange, sectionValue, render, countChoices, SMALL };
+module.exports = { PageError, ARTIST_SECTIONS, ADMIN_SECTIONS, applyChange, dropMissingCards, sectionValue, render, countChoices, SMALL };

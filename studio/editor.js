@@ -348,7 +348,7 @@ window.BTEditor = function (S) {
   }
 
   // Up / down / remove buttons for item i of list; redraw() draws the list again.
-  function rowTools(list, i, redraw, what) {
+  function rowTools(list, i, redraw, what, canRemove = true) {
     const move = d => {
       const [x] = list.splice(i, 1);
       list.splice(i + d, 0, x);
@@ -357,7 +357,7 @@ window.BTEditor = function (S) {
     return h('div', { class: 'row-tools' },
       iconButton(`Move ${what} up`, '↑', () => move(-1), { disabled: i === 0 }),
       iconButton(`Move ${what} down`, '↓', () => move(1), { disabled: i === list.length - 1 }),
-      iconButton(`Remove ${what}`, '✕', () => { list.splice(i, 1); redraw(); }, { class: 'icon-btn danger' }));
+      iconButton(`Remove ${what}`, '✕', () => { list.splice(i, 1); redraw(); }, { class: 'icon-btn danger', disabled: !canRemove }));
   }
 
   function imgFor(path, alt = '') {
@@ -433,13 +433,14 @@ window.BTEditor = function (S) {
             const isOwn = kind.value === OWN;
             typed.closest('.field').hidden = !isOwn;
             s.value = isOwn ? typed.value : kind.value;
-            now.textContent = isOwn ? '' : `Shows ${photoCount(kind.value)} right now.`;
+            const n = isOwn ? null : photoCount(kind.value);
+            now.textContent = isOwn ? '' : n ? `Shows ${n} right now.` : 'This is 0 right now, so it\'s hidden on the page.';
           };
           kind.addEventListener('change', update);
           typed.addEventListener('input', update);
           label.addEventListener('input', () => { s.label = label.value; });
           const card = h('div', { class: 'row-card' },
-            h('div', { class: 'row-head' }, h('strong', null, `Number ${i + 1}`), rowTools(rows, i, draw, `number ${i + 1}`)),
+            h('div', { class: 'row-head' }, h('strong', null, `Number ${i + 1}`), rowTools(rows, i, draw, `number ${i + 1}`, rows.length > 1)),
             field('Number', kind), now,
             field('Your number', typed, { max: 8 }),
             field('Words under it', label, { max: 40 }));
@@ -536,7 +537,7 @@ window.BTEditor = function (S) {
         const cards = [
           ...c.beforeAfter.filter(b => !inStrip('beforeAfter', b.id)).map(b => ({ type: 'beforeAfter', id: b.id, text: `+ Before/after: ${b.title}` })),
           ...c.videos.filter(v => !inStrip('video', v.id)).map(v => ({ type: 'video', id: v.id, text: `+ Video: ${v.title}` })),
-          ...c.reviews.filter(r => !inStrip('review', r.id)).map(r => ({ type: 'review', id: r.id, text: `+ Review from ${r.name}` })),
+          ...c.reviews.filter(r => !inStrip('review', r.id)).map(r => ({ type: 'review', id: r.id, text: `+ Review from ${r.name}: “${r.quote.slice(0, 28).trim()}${r.quote.length > 28 ? '…' : ''}”` })),
         ];
         const full = items.length >= 30;
         extras.replaceChildren(

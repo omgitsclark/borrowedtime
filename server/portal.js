@@ -20,7 +20,7 @@ const { Lockout } = require('./lib/lockout');
 const { Accounts, Sessions, pinProblem, randomPin, passwordProblem } = require('./lib/auth');
 const { Gallery, GalleryError, artistPhotos, findPhoto, cleanTags, setTags, addPhoto, reorder, removePhoto } = require('./lib/gallery');
 const { savePhoto, ImageError } = require('./lib/images');
-const { PageError, ARTIST_SECTIONS, ADMIN_SECTIONS, applyChange, sectionValue, render, countChoices, SMALL } = require('./lib/pages');
+const { PageError, ARTIST_SECTIONS, ADMIN_SECTIONS, applyChange, dropMissingCards, sectionValue, render, countChoices, SMALL } = require('./lib/pages');
 const { readJSON, writeJSON } = require('./lib/store');
 
 const PORT = Number(process.env.PORT) || 8800;
@@ -574,6 +574,7 @@ function createApp() {
         if (h.strip) entry.strip = content.strip;
         restoreSection(content, h.section, h.before);
         if (h.strip) content.strip = h.strip;
+        dropMissingCards(content);
       });
       remember(artist.id, who, entry);
       renderPage(artist.id);
