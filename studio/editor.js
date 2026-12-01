@@ -586,7 +586,8 @@ window.BTEditor = function (S) {
           return h('div', { class: 'row-card' },
             h('div', { class: 'row-head' }, h('strong', null, `Card ${i + 1}`), rowTools(cards, i, draw, `card ${i + 1}`)),
             h('div', { class: 'ba-pair' },
-              p && p.before ? h('figure', null, thumbImg(p.before, 'Before'), h('figcaption', null, 'Before')) : null,
+              // "Before" pictures have no thumbnail, only the full-size copy.
+              p && p.before ? h('figure', null, imgFor(`images/${p.before}`, 'Before'), h('figcaption', null, 'Before')) : null,
               h('figure', null, thumbImg(b.photo, 'After'), h('figcaption', null, 'After')),
               h('button', {
                 type: 'button',
