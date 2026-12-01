@@ -46,16 +46,25 @@
   });
 
   document.querySelectorAll('.ba').forEach(ba => {
-    const set = e => {
-      const r = ba.getBoundingClientRect();
-      ba.style.setProperty('--x', Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100)) + '%');
+    let at = 50;
+    const put = x => {
+      at = Math.max(0, Math.min(100, x));
+      ba.style.setProperty('--x', at + '%');
+      ba.setAttribute('aria-valuenow', Math.round(at));
     };
+    const set = e => { const r = ba.getBoundingClientRect(); put((e.clientX - r.left) / r.width * 100); };
     ba.addEventListener('pointerdown', e => { set(e); ba.setPointerCapture(e.pointerId); });
     ba.addEventListener('pointermove', e => { if (ba.hasPointerCapture(e.pointerId)) set(e); });
+    ba.addEventListener('keydown', e => {
+      const d = { ArrowLeft: -5, ArrowDown: -5, ArrowRight: 5, ArrowUp: 5, Home: -100, End: 100 }[e.key];
+      if (d) { e.preventDefault(); put(at + d); }
+    });
   });
 
-  // Videos only play (and download) while on screen.
+  // Videos only play (and download) while on screen; with reduced motion they get controls instead.
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('video[data-autoplay]').forEach(v => {
+    if (still) { v.controls = true; return; }
     if (!('IntersectionObserver' in window)) return;
     new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) v.play().catch(() => {}); else v.pause();
@@ -64,14 +73,14 @@
 
   const strip = $('strip');
   if (strip) {
-    const by = d => () => strip.scrollBy({ left: d * Math.min(strip.clientWidth * 0.8, 700), behavior: 'smooth' });
+    const by = d => () => strip.scrollBy({ left: d * Math.min(strip.clientWidth * 0.8, 700), behavior: still ? 'auto' : 'smooth' });
     $('stripPrev') && ($('stripPrev').onclick = by(-1));
     $('stripNext') && ($('stripNext').onclick = by(1));
   }
 
   // ---- Lightbox ----
   const lb = $('lb'), lbImg = $('lbImg'), lbCap = $('lbCap');
-  let lbList = [], lbAt = 0, lbBefore = false, labels = {};
+  let lbList = [], lbAt = 0, lbBefore = false, lbFrom = null, labels = {};
 
   function caption(p) {
     const parts = [];
@@ -91,13 +100,16 @@
     if (t) t.onclick = () => { lbBefore = !lbBefore; lbShow(); };
   }
   function lbOpen(list, i) {
-    lbList = list; lbAt = i; lbBefore = false;
+    lbList = list; lbAt = i; lbBefore = false; lbFrom = document.activeElement;
     lbShow();
     lb.classList.add('on');
     document.body.style.overflow = 'hidden';
     $('lbClose').focus();
   }
-  function lbClose() { lb.classList.remove('on'); document.body.style.overflow = ''; lbImg.removeAttribute('src'); }
+  function lbClose() {
+    lb.classList.remove('on'); document.body.style.overflow = ''; lbImg.removeAttribute('src');
+    if (lbFrom && lbFrom.focus) lbFrom.focus({ preventScroll: true });
+  }
   function lbStep(d) { if (lbList.length > 1) { lbAt = (lbAt + d + lbList.length) % lbList.length; lbBefore = false; lbShow(); } }
   if (lb) {
     $('lbClose').onclick = lbClose;
@@ -190,7 +202,7 @@
           b.type = 'button';
           b.appendChild(img(cover.file, ''));
           b.appendChild(el('span', null, `<b>${esc(t.label)}</b><i>${counts[t.id]} pieces</i>`));
-          b.onclick = () => { setFilter(t.id); $('portfolio').scrollIntoView({ behavior: 'smooth' }); };
+          b.onclick = () => { setFilter(t.id); $('portfolio').scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); };
           styleGrid.appendChild(b);
         });
       }

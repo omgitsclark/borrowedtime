@@ -240,3 +240,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .lb .nv { position: absolute; top: 50%; transform: translateY(-50%); font-size: 40px; width: 56px; height: 72px; }
 .lb .p { left: 0; }
 .lb .n { right: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

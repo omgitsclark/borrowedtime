@@ -22,6 +22,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="css/artist.css?v=1" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="css/artist.css?v=2" rel="stylesheet">
 </head>
 <body>
 
@@ -64,9 +68,9 @@
       </div>
     </div>
     <div class="fan">
-      <figure><img src="images/thumbs/dexter/dexter_color_frog.jpg" alt="Color tattoo by Dexter"><figcaption>Color</figcaption></figure>
-      <figure><img src="images/thumbs/dexter/dexter_color_ornate_face.jpg" alt="Characters tattoo by Dexter"><figcaption>Characters</figcaption></figure>
-      <figure><img src="images/thumbs/dexter/dexter_color_hana.jpg" alt="Color tattoo by Dexter"><figcaption>Color</figcaption></figure>
+      <figure><img src="images/thumbs/dexter/dexter_color_frog.jpg" alt="Animals tattoo by Dexter"><figcaption>Animals</figcaption></figure>
+      <figure><img src="images/thumbs/dexter/dexter_color_ornate_face.jpg" alt="Color tattoo by Dexter"><figcaption>Color</figcaption></figure>
+      <figure><img src="images/thumbs/dexter/dexter_color_hana.jpg" alt="Floral tattoo by Dexter"><figcaption>Floral</figcaption></figure>
     </div>
   </div>
 </header>
@@ -80,7 +84,7 @@
     <div class="strip" id="strip">
       <div class="card wide">
         <div class="ph">
-          <div class="ba" role="img" aria-label="Before and after of the octopus and sea turtle cover-up. Drag to compare.">
+          <div class="ba" role="slider" tabindex="0" aria-label="Before and after of the octopus and sea turtle cover-up. Drag or use the arrow keys to compare." aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
             <img src="images/web/dexter_octopus_before.jpg" alt="">
             <img class="after" src="images/web/dexter_octopus_after.jpg" alt="">
             <div class="handle"></div>
@@ -124,9 +128,9 @@
       <div class="eyebrow">About Dexter</div>
       <blockquote>After years tattooing around DFW, Dexter built his own shop: the place he always wanted to work, surrounded by serious artists and serious work.</blockquote>
       <div class="tiles">
-        <div class="gold"><b>4</b><span>First place</span></div>
+        <div class="gold"><b>3</b><span>First place</span></div>
         <div class="silver"><b>2</b><span>Second place</span></div>
-        <div class="bronze"><b>5</b><span>Third place</span></div>
+        <div class="bronze"><b>6</b><span>Third place</span></div>
       </div>
       <p class="more-bio">Whether you're after a full-color back piece or a small, technical memorial piece, reach out and he's got you covered.</p>
       <details>
@@ -156,7 +160,7 @@
     <p>Bring photos, references, or a code from the portfolio above.</p>
     <div class="steps">
       <div class="step"><i>01</i><h3>Send your idea</h3><p>Fill out the consultation form with the placement, size and any reference photos.</p></div>
-      <div class="step"><i>02</i><h3>Talk it through</h3><p>Dexter gets back to you with ideas and what the piece will take.</p></div>
+      <div class="step"><i>02</i><h3>Talk it through</h3><p>Work out the design, size and placement, and what the piece will take.</p></div>
       <div class="step"><i>03</i><h3>Pick your date</h3><p>Book your session online and come in.</p></div>
     </div>
     <div class="actions">
@@ -187,7 +191,7 @@
   <div class="cap" id="lbCap"></div>
 </div>
 
-<script src="js/artist.js?v=1"></script>
+<script src="js/artist.js?v=2"></script>
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
 BTArtist({ artist: 'dexter', featured: ['dexter/dexter_color_ornate_face.jpg', 'dexter/dexter_color_frenchbulldog.jpg', 'dexter/bulgarian_flag_rose.jpg', 'dexter/dexter_color_starwars.jpg', 'dexter/dexter_color_skull.jpg', 'dexter/dexter_color_flower2.jpg', 'dexter/color_portrait.jpg'] });
