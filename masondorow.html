@@ -51,10 +51,10 @@
 <header class="hero">
   <div class="wrap">
     <div>
-      <div class="eyebrow">Black &amp; gray, script &amp; cover-up specialist · Borrowed Time</div>
-      <h1>Mason <em>Dorow</em></h1>
-      <p class="lede">High-contrast black &amp; gray, custom script and cover-ups, in a relaxed session with great conversation and plenty of laughs.</p>
-      <div class="stats">
+      <div class="eyebrow" data-edit="intro">Black &amp; gray, script &amp; cover-up specialist · Borrowed Time</div>
+      <h1 data-edit="intro">Mason <em>Dorow</em></h1>
+      <p class="lede" data-edit="intro">High-contrast black &amp; gray, custom script and cover-ups, in a relaxed session with great conversation and plenty of laughs.</p>
+      <div class="stats" data-edit="stats">
         <div class="stat"><b data-count="all">26</b><span>pieces in the portfolio</span></div>
         <div class="stat"><b>~6</b><span>years tattooing</span></div>
         <div class="stat"><b data-count="tag:script">15</b><span>custom script pieces</span></div>
@@ -64,7 +64,7 @@
         <a class="btn btn-ghost" href="#portfolio">See the work</a>
       </div>
     </div>
-    <div class="fan">
+    <div class="fan" data-edit="fan">
       <figure><img src="images/thumbs/mason/mason_guilty_script_eye.jpg" alt="Script tattoo by Mason Dorow"><figcaption>Script</figcaption></figure>
       <figure><img src="images/thumbs/mason/mason_samurai_hannya_color.jpg" alt="Color tattoo by Mason Dorow"><figcaption>Color</figcaption></figure>
       <figure><img src="images/thumbs/mason/mason_christ_portrait.jpg" alt="Realism tattoo by Mason Dorow"><figcaption>Realism</figcaption></figure>
@@ -72,7 +72,7 @@
   </div>
 </header>
 
-<section class="signature" id="work">
+<section class="signature" id="work" data-edit="strip">
   <div class="wrap">
     <div class="head">
       <div><div class="eyebrow">Signature work</div><h2>Start with the best.</h2></div>
@@ -90,7 +90,7 @@
   </div>
 </section>
 
-<section class="wall" id="portfolio">
+<section class="wall" id="portfolio" data-edit="photos">
   <div class="wrap">
     <div class="head">
       <div><div class="eyebrow">The portfolio</div><h2>Every piece, on the wall.</h2></div>
@@ -104,16 +104,16 @@
 
 <section class="about" id="about">
   <div class="wrap">
-    <div class="photo"><img src="images/web/mason_portrait.jpg" alt="Mason Dorow at work" loading="lazy" decoding="async"></div>
+    <div class="photo" data-edit="about"><img src="images/web/mason_portrait.jpg" alt="Mason Dorow at work" loading="lazy" decoding="async"></div>
     <div>
       <div class="eyebrow">About Mason</div>
-      <blockquote>Mason has nearly six years of professional experience, and tattooing is more than a career for him: it's his passion and his craft.</blockquote>
-      <div class="tiles specialties">
+      <blockquote data-edit="about">Mason has nearly six years of professional experience, and tattooing is more than a career for him: it's his passion and his craft.</blockquote>
+      <div class="tiles specialties" data-edit="specialties">
         <div><b>Black &amp; gray</b><span>High-contrast work with serious depth</span></div>
         <div><b>Custom script</b><span>Lettering tailored to your piece</span></div>
         <div><b>Cover-ups</b><span>Giving existing tattoos a fresh start</span></div>
       </div>
-      <p class="more-bio">Expect precision, creativity and quality, plus great conversation and a relaxed atmosphere where you can feel comfortable being yourself. Whether you want a bold statement piece or something simple and meaningful, Mason is ready to bring your vision to life.</p>
+      <p class="more-bio" data-edit="about">Expect precision, creativity and quality, plus great conversation and a relaxed atmosphere where you can feel comfortable being yourself. Whether you want a bold statement piece or something simple and meaningful, Mason is ready to bring your vision to life.</p>
     </div>
   </div>
 </section>
@@ -160,7 +160,7 @@
 <script src="js/artist.js?v=3"></script>
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
-BTArtist({ artist: 'mason', featured: ['mason/mason_mad_hatter_portrait.jpg', 'mason/mason_back_script.jpg', 'mason/mason_gas_mask_alexis.jpg', 'mason/mason_weeping_woman_realism.jpg', 'mason/mason_raccoon_trashcan.jpg', 'mason/mason_brush_script_cross.jpg', 'mason/mason_grim_reaper_sleeve.jpg', 'mason/mason_slumerica_sleeve_a.jpg'] });
+BTArtist({ artist: "mason", featured: ["mason/mason_mad_hatter_portrait.jpg","mason/mason_back_script.jpg","mason/mason_gas_mask_alexis.jpg","mason/mason_weeping_woman_realism.jpg","mason/mason_raccoon_trashcan.jpg","mason/mason_brush_script_cross.jpg","mason/mason_grim_reaper_sleeve.jpg","mason/mason_slumerica_sleeve_a.jpg"] });
 </script>
 </body>
 </html>

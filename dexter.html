@@ -42,7 +42,7 @@
       </details>
       <a class="hide-sm" href="#portfolio">Work</a>
       <a class="hide-sm" href="#about">About</a>
-      <a class="hide-sm" href="https://www.instagram.com/tattoosbydexter/" target="_blank" rel="noopener">Instagram</a>
+      <a class="hide-sm" href="https://www.instagram.com/tattoosbydexter/" target="_blank" rel="noopener" data-edit="links">Instagram</a>
       <a class="btn btn-primary" href="https://borrowedtimetattoo.simplybook.it/v2" target="_blank" rel="noopener">Book<span class="hide-sm"> Dexter</span></a>
     </div>
   </div>
@@ -52,10 +52,10 @@
 <header class="hero">
   <div class="wrap">
     <div>
-      <div class="eyebrow">Award-winning artist · Borrowed Time</div>
-      <h1>Dexter <em>tattoos.</em></h1>
-      <p class="lede">Full-color back pieces, small memorial work, and cover-ups that win awards. No style is out of reach.</p>
-      <div class="stats">
+      <div class="eyebrow" data-edit="intro">Award-winning artist · Borrowed Time</div>
+      <h1 data-edit="intro">Dexter <em>tattoos.</em></h1>
+      <p class="lede" data-edit="intro">Full-color back pieces, small memorial work, and cover-ups that win awards. No style is out of reach.</p>
+      <div class="stats" data-edit="stats">
         <div class="stat"><b data-count="all">135</b><span>pieces in the portfolio</span></div>
         <div class="stat"><b>11</b><span>convention awards</span></div>
         <div class="stat"><b data-count="tag:coverups">22</b><span>cover-ups shown</span></div>
@@ -65,7 +65,7 @@
         <a class="btn btn-ghost" href="#portfolio">See the work</a>
       </div>
     </div>
-    <div class="fan">
+    <div class="fan" data-edit="fan">
       <figure><img src="images/thumbs/dexter/dexter_color_frog.jpg" alt="Animals tattoo by Dexter"><figcaption>Animals</figcaption></figure>
       <figure><img src="images/thumbs/dexter/dexter_color_ornate_face.jpg" alt="Color tattoo by Dexter"><figcaption>Color</figcaption></figure>
       <figure><img src="images/thumbs/dexter/dexter_color_hana.jpg" alt="Floral tattoo by Dexter"><figcaption>Floral</figcaption></figure>
@@ -73,16 +73,16 @@
   </div>
 </header>
 
-<section class="signature" id="work">
+<section class="signature" id="work" data-edit="strip">
   <div class="wrap">
     <div class="head">
       <div><div class="eyebrow">Signature work</div><h2>Start with the best.</h2></div>
       <div class="strip-nav"><button type="button" id="stripPrev" aria-label="Scroll back">←</button><button type="button" id="stripNext" aria-label="Scroll forward">→</button></div>
     </div>
     <div class="strip" id="strip">
-      <div class="card wide">
+      <div class="card wide" data-slot="0">
         <div class="ph">
-          <div class="ba" role="slider" tabindex="0" aria-label="Before and after of the octopus and sea turtle cover-up. Drag or use the arrow keys to compare." aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <div class="ba" role="slider" tabindex="0" aria-label="Before and after of the octopus &amp; sea turtle cover-up. Drag or use the arrow keys to compare." aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
             <img src="images/web/dexter_octopus_before.jpg" alt="" loading="lazy" decoding="async">
             <img class="after" src="images/web/dexter_octopus_after.jpg" alt="" loading="lazy" decoding="async">
             <div class="handle"></div>
@@ -122,7 +122,7 @@
   </div>
 </section>
 
-<section class="wall" id="portfolio">
+<section class="wall" id="portfolio" data-edit="photos">
   <div class="wrap">
     <div class="head">
       <div><div class="eyebrow">The portfolio</div><h2>Every piece, on the wall.</h2></div>
@@ -136,17 +136,17 @@
 
 <section class="about" id="about">
   <div class="wrap">
-    <div class="photo"><img src="images/web/dexter_awards_portrait.jpg" alt="Dexter's award wall at Borrowed Time" loading="lazy" decoding="async"></div>
+    <div class="photo" data-edit="about"><img src="images/web/dexter_awards_portrait.jpg" alt="Dexter's award wall at Borrowed Time" loading="lazy" decoding="async"></div>
     <div>
       <div class="eyebrow">About Dexter</div>
-      <blockquote>After years tattooing around DFW, Dexter built his own shop: the place he always wanted to work, surrounded by serious artists and serious work.</blockquote>
-      <div class="tiles">
+      <blockquote data-edit="about">After years tattooing around DFW, Dexter built his own shop: the place he always wanted to work, surrounded by serious artists and serious work.</blockquote>
+      <div class="tiles" data-edit="awards">
         <div class="gold"><b>3</b><span>First place</span></div>
         <div class="silver"><b>2</b><span>Second place</span></div>
         <div class="bronze"><b>6</b><span>Third place</span></div>
       </div>
-      <p class="more-bio">Whether you're after a full-color back piece or a small, technical memorial piece, reach out and he's got you covered.</p>
-      <details>
+      <p class="more-bio" data-edit="about">Whether you're after a full-color back piece or a small, technical memorial piece, reach out and he's got you covered.</p>
+      <details data-edit="awards">
         <summary>See all 11 awards ↓</summary>
         <ul>
           <li>1st · Best Coverup · Paris Body Art Expo</li>
@@ -208,7 +208,7 @@
 <script src="js/artist.js?v=3"></script>
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
-BTArtist({ artist: 'dexter', featured: ['dexter/dexter_color_ornate_face.jpg', 'dexter/dexter_color_frenchbulldog.jpg', 'dexter/bulgarian_flag_rose.jpg', 'dexter/dexter_color_starwars.jpg', 'dexter/dexter_color_skull.jpg', 'dexter/dexter_color_flower2.jpg', 'dexter/color_portrait.jpg'] });
+BTArtist({ artist: "dexter", featured: ["dexter/dexter_color_ornate_face.jpg","dexter/dexter_color_frenchbulldog.jpg","dexter/bulgarian_flag_rose.jpg","dexter/dexter_color_starwars.jpg","dexter/dexter_color_skull.jpg","dexter/dexter_color_flower2.jpg","dexter/color_portrait.jpg"] });
 </script>
 </body>
 </html>

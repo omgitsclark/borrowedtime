@@ -51,10 +51,10 @@
 <header class="hero">
   <div class="wrap">
     <div>
-      <div class="eyebrow">Black &amp; grey realism specialist · Borrowed Time</div>
-      <h1>Hector <em>Ortega</em></h1>
-      <p class="lede">Black &amp; grey realism and portraiture with real depth, plus classic American traditional built to last.</p>
-      <div class="stats">
+      <div class="eyebrow" data-edit="intro">Black &amp; grey realism specialist · Borrowed Time</div>
+      <h1 data-edit="intro">Hector <em>Ortega</em></h1>
+      <p class="lede" data-edit="intro">Black &amp; grey realism and portraiture with real depth, plus classic American traditional built to last.</p>
+      <div class="stats" data-edit="stats">
         <div class="stat"><b>B&amp;G</b><span>realism &amp; portraits</span></div>
         <div class="stat"><b>Trad</b><span>American traditional</span></div>
         <div class="stat"><b data-count="all">8</b><span>pieces so far</span></div>
@@ -64,7 +64,7 @@
         <a class="btn btn-ghost" href="#portfolio">See the work</a>
       </div>
     </div>
-    <div class="fan">
+    <div class="fan" data-edit="fan">
       <figure><img src="images/thumbs/hector/hector_snake_floral_color.jpg" alt="Traditional tattoo by Hector Ortega"><figcaption>Traditional</figcaption></figure>
       <figure><img src="images/thumbs/hector/hector_twoface_portrait_realism.jpg" alt="Realism tattoo by Hector Ortega"><figcaption>Realism</figcaption></figure>
       <figure><img src="images/thumbs/hector/hector_trejo_realism.jpg" alt="Characters tattoo by Hector Ortega"><figcaption>Characters</figcaption></figure>
@@ -72,7 +72,7 @@
   </div>
 </header>
 
-<section class="signature" id="work">
+<section class="signature" id="work" data-edit="strip">
   <div class="wrap">
     <div class="head">
       <div><div class="eyebrow">Signature work</div><h2>Start with the best.</h2></div>
@@ -90,7 +90,7 @@
   </div>
 </section>
 
-<section class="wall" id="portfolio">
+<section class="wall" id="portfolio" data-edit="photos">
   <div class="wrap">
     <div class="head">
       <div><div class="eyebrow">The portfolio</div><h2>Every piece, on the wall.</h2></div>
@@ -104,16 +104,16 @@
 
 <section class="about" id="about">
   <div class="wrap">
-    <div class="photo"><img src="images/web/hector_profile.jpg" alt="Hector Ortega at work" loading="lazy" decoding="async"></div>
+    <div class="photo" data-edit="about"><img src="images/web/hector_profile.jpg" alt="Hector Ortega at work" loading="lazy" decoding="async"></div>
     <div>
       <div class="eyebrow">About Hector</div>
-      <blockquote>Hector Ortega joins the Borrowed Time family with a sharp eye for black &amp; grey realism and portraiture, alongside classic traditional pieces built to last.</blockquote>
-      <div class="tiles specialties">
+      <blockquote data-edit="about">Hector Ortega joins the Borrowed Time family with a sharp eye for black &amp; grey realism and portraiture, alongside classic traditional pieces built to last.</blockquote>
+      <div class="tiles specialties" data-edit="specialties">
         <div><b>Black &amp; grey realism</b><span>Lifelike work with rich depth and shading</span></div>
         <div><b>Portraiture</b><span>Capturing likeness with fine detail</span></div>
         <div><b>American traditional</b><span>Bold, clean designs built to age well</span></div>
       </div>
-      <p class="more-bio">Whether it's a lifelike portrait or a bold skull-and-dice design, Hector brings precision and depth to every session.</p>
+      <p class="more-bio" data-edit="about">Whether it's a lifelike portrait or a bold skull-and-dice design, Hector brings precision and depth to every session.</p>
     </div>
   </div>
 </section>
@@ -160,7 +160,7 @@
 <script src="js/artist.js?v=3"></script>
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
-BTArtist({ artist: 'hector', featured: [] });
+BTArtist({ artist: "hector", featured: [] });
 </script>
 </body>
 </html>

@@ -1,0 +1,624 @@
+{
+ "version": 1,
+ "shop": {
+  "book": "https://borrowedtimetattoo.simplybook.it/v2",
+  "consult": "https://forms.gle/ETKzRRWHGfzLgKKZA"
+ },
+ "artists": {
+  "dexter": {
+   "title": "Award-winning artist",
+   "headline": [
+    "Dexter",
+    "tattoos."
+   ],
+   "short": "Dexter",
+   "pronoun": "he",
+   "lede": "Full-color back pieces, small memorial work, and cover-ups that win awards. No style is out of reach.",
+   "description": "Dexter is an award-winning tattoo artist at Borrowed Time Fine Art Gallery in McKinney, TX: full-color work, cover-ups and memorial pieces. See his portfolio and book online.",
+   "instagram": "https://www.instagram.com/tattoosbydexter/",
+   "stats": [
+    {
+     "value": "count:all",
+     "label": "pieces in the portfolio"
+    },
+    {
+     "value": "count:awards",
+     "label": "convention awards"
+    },
+    {
+     "value": "count:tag:coverups",
+     "label": "cover-ups shown"
+    }
+   ],
+   "fan": [
+    {
+     "photo": "dexter/dexter_color_frog.jpg",
+     "label": "Animals"
+    },
+    {
+     "photo": "dexter/dexter_color_ornate_face.jpg",
+     "label": "Color"
+    },
+    {
+     "photo": "dexter/dexter_color_hana.jpg",
+     "label": "Floral"
+    }
+   ],
+   "strip": [
+    {
+     "type": "beforeAfter",
+     "id": "ba1"
+    },
+    {
+     "type": "video",
+     "id": "v1"
+    },
+    {
+     "type": "photo",
+     "photo": "dexter/dexter_color_ornate_face.jpg"
+    },
+    {
+     "type": "review",
+     "id": "r1"
+    },
+    {
+     "type": "photo",
+     "photo": "dexter/dexter_color_frenchbulldog.jpg"
+    },
+    {
+     "type": "photo",
+     "photo": "dexter/bulgarian_flag_rose.jpg"
+    },
+    {
+     "type": "review",
+     "id": "r2"
+    },
+    {
+     "type": "photo",
+     "photo": "dexter/dexter_color_starwars.jpg"
+    },
+    {
+     "type": "photo",
+     "photo": "dexter/dexter_color_skull.jpg"
+    },
+    {
+     "type": "review",
+     "id": "r3"
+    },
+    {
+     "type": "photo",
+     "photo": "dexter/dexter_color_flower2.jpg"
+    },
+    {
+     "type": "photo",
+     "photo": "dexter/color_portrait.jpg"
+    }
+   ],
+   "reviews": [
+    {
+     "id": "r1",
+     "quote": "Dexter is hands-down an amazing artist. I sent him some ideas for what I wanted and gave him the creative control, and he went above and beyond. My tattoo is so much more than I imagined and we haven’t even done color yet! He is upfront, honest, and personable. I’ll be back and I’ll definitely be referring him to anyone I know needing a tattoo. You can’t go wrong with Dexter! He’s a creative genius and the artist you NEED.",
+     "name": "Tiffany Hudson"
+    },
+    {
+     "id": "r2",
+     "quote": "This shop is truly the highest quality and most comfortable place to get inked. The staff here is amazing and the artists are next level!! I went in to see Dexter about getting a sleeve done and ended up getting two sleeves. He is so freaking in tune with his craft that we hardly talked about the designs....he just went off like he was reading my mind. Again, truly next level skills!!! I have much more to get done and there IS NO OTHER place I would ever go!!! RUN, don't walk to this shop if you want the best experience for getting work done that you'll be proud of for life. (Would've given 6 stars if I could)",
+     "name": "Mark Adelmann"
+    },
+    {
+     "id": "r3",
+     "quote": "Borrowed Time is the only place I will go. Dexter does amazing work I always love the colors the look so vibrant and don't fade. He's also a ton of fun to work with and the atmosphere is great. I recommend him and Borrowed time to everyone who is looking to get a tattoo done. I always leave there so excited about my tattoo and smiling or laughing bc of the conversations while I was getting my tattoo done. Give them a try I promise you will not be disappointed",
+     "name": "Amanda Sanderson"
+    }
+   ],
+   "about": {
+    "photo": "images/web/dexter_awards_portrait.jpg",
+    "alt": "Dexter's award wall at Borrowed Time",
+    "quote": "After years tattooing around DFW, Dexter built his own shop: the place he always wanted to work, surrounded by serious artists and serious work.",
+    "more": "Whether you're after a full-color back piece or a small, technical memorial piece, reach out and he's got you covered."
+   },
+   "specialties": [],
+   "awards": [
+    {
+     "place": 1,
+     "category": "Best Coverup",
+     "event": "Paris Body Art Expo"
+    },
+    {
+     "place": 1,
+     "category": "Chest/Back",
+     "event": "InkMasters Killeen"
+    },
+    {
+     "place": 1,
+     "category": "Coverup",
+     "event": "InkMasters Cleburne"
+    },
+    {
+     "place": 2,
+     "category": "Best Back",
+     "event": "Texoma Body Art Expo"
+    },
+    {
+     "place": 2,
+     "category": "Traditional",
+     "event": "InkMasters Cleburne"
+    },
+    {
+     "place": 3,
+     "category": "Unusual",
+     "event": "InkMasters Cleburne"
+    },
+    {
+     "place": 3,
+     "category": "Lettering",
+     "event": "InkMasters Killeen"
+    },
+    {
+     "place": 3,
+     "category": "Cover Up",
+     "event": "InkMasters Sulphur Springs"
+    },
+    {
+     "place": 3,
+     "category": "Chest/Back",
+     "event": "InkMasters"
+    },
+    {
+     "place": 3,
+     "category": "Small Color",
+     "event": "InkMasters"
+    },
+    {
+     "place": 3,
+     "category": "Cover Up",
+     "event": "InkMasters"
+    }
+   ],
+   "beforeAfter": [
+    {
+     "id": "ba1",
+     "photo": "dexter/recent_dexter/dexter_octopus_coverup_after.jpg",
+     "title": "Octopus & sea turtle cover-up",
+     "images": {
+      "before": "images/web/dexter_octopus_before.jpg",
+      "after": "images/web/dexter_octopus_after.jpg"
+     }
+    }
+   ],
+   "videos": [
+    {
+     "id": "v1",
+     "src": "images/dexter/recent_dexter/dexter_octopus_coverup.mp4",
+     "poster": "images/dexter/recent_dexter/dexter_octopus_coverup_poster.jpg",
+     "title": "The finished sleeve",
+     "caption": "Cover-up",
+     "label": "Video walkaround of the finished octopus and sea turtle cover-up"
+    }
+   ]
+  },
+  "chris": {
+   "title": "Realism specialist",
+   "headline": [
+    "Chris",
+    "tattoos."
+   ],
+   "short": "Chris",
+   "pronoun": "he",
+   "lede": "Art-school trained, and it shows: every line placed with intent, every color packed and blended, every detail exactly how you pictured it.",
+   "description": "Chris is a realism tattoo artist with four convention awards at Borrowed Time Fine Art Gallery in McKinney, TX. See his portfolio and book online.",
+   "instagram": "https://www.instagram.com/borrowed.time.chris/",
+   "stats": [
+    {
+     "value": "count:all",
+     "label": "pieces in the portfolio"
+    },
+    {
+     "value": "count:awards",
+     "label": "convention awards"
+    },
+    {
+     "value": "1st",
+     "label": "place, realism · InkMasters"
+    }
+   ],
+   "fan": [
+    {
+     "photo": "chris/chris_wolfinsheephide.jpg",
+     "label": "Animals"
+    },
+    {
+     "photo": "chris/chris_myneighbor.jpg",
+     "label": "Characters"
+    },
+    {
+     "photo": "chris/chris_mouthbullet.jpg",
+     "label": "Color"
+    }
+   ],
+   "strip": [
+    {
+     "type": "review",
+     "id": "r1"
+    },
+    {
+     "type": "photo",
+     "photo": "chris/chris_traditional_tiger.jpg"
+    },
+    {
+     "type": "photo",
+     "photo": "chris/chris_skull_indian.jpg"
+    },
+    {
+     "type": "photo",
+     "photo": "chris/chris_spiritedaway.jpg"
+    },
+    {
+     "type": "review",
+     "id": "r2"
+    },
+    {
+     "type": "photo",
+     "photo": "chris/chris_skullraven.jpg"
+    },
+    {
+     "type": "photo",
+     "photo": "chris/chris_frog_mushroom.jpg"
+    },
+    {
+     "type": "photo",
+     "photo": "chris/chis_owl.jpg"
+    },
+    {
+     "type": "photo",
+     "photo": "chris/chris_pikachu.jpg"
+    },
+    {
+     "type": "photo",
+     "photo": "chris/chris_snorlax.jpg"
+    }
+   ],
+   "reviews": [
+    {
+     "id": "r1",
+     "quote": "Chris did my tattoo and really took his time understanding my story and where I wanted to go with it. A lot of artists try to rush a tattoo, but not Chris. He told me, ‘I want to really give this my all, so let's schedule this so I can take my time and prepare something great for you.’ That meant a lot to me.",
+     "name": "Evan Williamson"
+    },
+    {
+     "id": "r2",
+     "quote": "Amazing place with eight award-winning artist excellent cannot say enough and it’s fun as well. Got my first tattoo last Thursday with Chris, my second one yesterday with Dexter and already have an appointment to get my third this Thursday with Laura aka Tomb Raider",
+     "name": "Michele R. Dombroski"
+    }
+   ],
+   "about": {
+    "photo": "images/web/chris_awards.jpg",
+    "alt": "Chris with his InkMasters awards",
+    "quote": "Chris went to art school, then brought all of it to tattooing. He gives every piece his full attention, and it's taken him to the podium four times.",
+    "more": "Every line expertly placed, every color packed and blended, every detail exactly how you want it."
+   },
+   "specialties": [],
+   "awards": [
+    {
+     "place": 1,
+     "category": "Realistic",
+     "event": "InkMasters Killeen"
+    },
+    {
+     "place": 2,
+     "category": "Arm/Leg Piece",
+     "event": "InkMasters Killeen"
+    },
+    {
+     "place": 2,
+     "category": "Realistic",
+     "event": "InkMasters Austin"
+    },
+    {
+     "place": 2,
+     "category": "Medium Black/Grey",
+     "event": "Texoma Body Art Expo"
+    }
+   ],
+   "beforeAfter": [],
+   "videos": []
+  },
+  "tombraider": {
+   "title": "Floral specialist",
+   "headline": [
+    "Tomb",
+    "Raider"
+   ],
+   "short": "Tomb Raider",
+   "pronoun": "she",
+   "lede": "Floral work so detailed you'll want to reach out and touch it: crisp lines, a dead-steady hand and masterful shading.",
+   "description": "Tomb Raider is a floral tattoo specialist at Borrowed Time Fine Art Gallery in McKinney, TX: crisp linework and detailed shading. See her portfolio and book online.",
+   "instagram": "https://www.instagram.com/tattoos_by_tomb_raider/",
+   "stats": [
+    {
+     "value": "count:all",
+     "label": "pieces in the portfolio"
+    },
+    {
+     "value": "4+",
+     "label": "years tattooing"
+    },
+    {
+     "value": "count:tag:floral",
+     "label": "floral pieces"
+    }
+   ],
+   "fan": [
+    {
+     "photo": "tombraider/tombraider_animal_wolf.jpg",
+     "label": "Animals"
+    },
+    {
+     "photo": "tombraider/tombraider_floral_cow.jpg",
+     "label": "Floral"
+    },
+    {
+     "photo": "tombraider/tombraider_floral_bird.jpg",
+     "label": "Floral"
+    }
+   ],
+   "strip": [
+    {
+     "type": "review",
+     "id": "r1"
+    },
+    {
+     "type": "photo",
+     "photo": "tombraider/tombraider_flower_compass.jpg"
+    },
+    {
+     "type": "photo",
+     "photo": "tombraider/tombraider_fullcolor_floral.jpg"
+    },
+    {
+     "type": "review",
+     "id": "r3"
+    },
+    {
+     "type": "photo",
+     "photo": "tombraider/tombraider_mandala.jpg"
+    },
+    {
+     "type": "review",
+     "id": "r2"
+    },
+    {
+     "type": "photo",
+     "photo": "tombraider/tombraider_floral_skull.jpg"
+    },
+    {
+     "type": "photo",
+     "photo": "tombraider/tombraider_flower_snake.jpg"
+    },
+    {
+     "type": "review",
+     "id": "r4"
+    },
+    {
+     "type": "photo",
+     "photo": "tombraider/tombraider_fullcolor_arrowhead.jpg"
+    },
+    {
+     "type": "photo",
+     "photo": "tombraider/tombraider_floral_mandala2.jpg"
+    },
+    {
+     "type": "photo",
+     "photo": "tombraider/tombraider_tree.jpg"
+    }
+   ],
+   "reviews": [
+    {
+     "id": "r1",
+     "quote": "Tomb Raider was such a delight. She was incredible from start to finish — the storytelling, the energy, the attention to detail. The whole session felt like hanging out with a friend who just happens to be extremely talented. If you're thinking about booking with her, do it.",
+     "name": "Hollie S"
+    },
+    {
+     "id": "r2",
+     "quote": "Tomb Raider was wonderful! I was nervous about getting a tattoo on the sole of my foot and she was so friendly it helped calm my nerves. She is so talented, the tattoo was literally painless and her line work is fantastic, tight and crisp. Best tattoo experience so far!",
+     "name": "Ashley Johnson"
+    },
+    {
+     "id": "r3",
+     "quote": "LOVE this shop & everyone there is awesome! Laura (Tomb Raider) is AMAZING! She’s done 6 tattoos for me and I will never go to anyone else! I get compliments all the time! Can’t wait to get more!!",
+     "name": "Lauren Koon"
+    },
+    {
+     "id": "r4",
+     "quote": "Tomb raider was my tattooist for my piece, and it was a dedication to my mom. She made sure that it looked the way I had wanted it to and even changed something to make all the wording fit on the banner. … If you are looking for very small intricate details I would suggest tomb raiders work because she is very good at attention to detail.",
+     "name": "Punkie TheGreat"
+    }
+   ],
+   "about": {
+    "photo": "images/web/tombraider_profile.jpg",
+    "alt": "Tomb Raider",
+    "quote": "With over four years of experience, Tomb Raider is known for her floral work: impeccable detail, a dead-steady hand and perfect technique.",
+    "more": "Combining crisp lines and masterful shading, she makes designs you feel you could almost reach out and grab."
+   },
+   "specialties": [
+    {
+     "title": "Floral designs",
+     "text": "Intricate, lifelike botanical artwork"
+    },
+    {
+     "title": "Fine line work",
+     "text": "Crisp, clean linework with precision"
+    },
+    {
+     "title": "Shading",
+     "text": "Expert dimensional shading"
+    }
+   ],
+   "awards": [],
+   "beforeAfter": [],
+   "videos": []
+  },
+  "hector": {
+   "title": "Black & grey realism specialist",
+   "headline": [
+    "Hector",
+    "Ortega"
+   ],
+   "short": "Hector",
+   "pronoun": "he",
+   "lede": "Black & grey realism and portraiture with real depth, plus classic American traditional built to last.",
+   "description": "Hector Ortega tattoos black & grey realism, portraits and American traditional at Borrowed Time Fine Art Gallery in McKinney, TX. See his work and book online.",
+   "instagram": "",
+   "stats": [
+    {
+     "value": "B&G",
+     "label": "realism & portraits"
+    },
+    {
+     "value": "Trad",
+     "label": "American traditional"
+    },
+    {
+     "value": "count:all",
+     "label": "pieces so far"
+    }
+   ],
+   "fan": [
+    {
+     "photo": "hector/hector_snake_floral_color.jpg",
+     "label": "Traditional"
+    },
+    {
+     "photo": "hector/hector_twoface_portrait_realism.jpg",
+     "label": "Realism"
+    },
+    {
+     "photo": "hector/hector_trejo_realism.jpg",
+     "label": "Characters"
+    }
+   ],
+   "strip": [],
+   "reviews": [],
+   "about": {
+    "photo": "images/web/hector_profile.jpg",
+    "alt": "Hector Ortega at work",
+    "quote": "Hector Ortega joins the Borrowed Time family with a sharp eye for black & grey realism and portraiture, alongside classic traditional pieces built to last.",
+    "more": "Whether it's a lifelike portrait or a bold skull-and-dice design, Hector brings precision and depth to every session."
+   },
+   "specialties": [
+    {
+     "title": "Black & grey realism",
+     "text": "Lifelike work with rich depth and shading"
+    },
+    {
+     "title": "Portraiture",
+     "text": "Capturing likeness with fine detail"
+    },
+    {
+     "title": "American traditional",
+     "text": "Bold, clean designs built to age well"
+    }
+   ],
+   "awards": [],
+   "beforeAfter": [],
+   "videos": []
+  },
+  "mason": {
+   "title": "Black & gray, script & cover-up specialist",
+   "headline": [
+    "Mason",
+    "Dorow"
+   ],
+   "short": "Mason",
+   "pronoun": "he",
+   "lede": "High-contrast black & gray, custom script and cover-ups, in a relaxed session with great conversation and plenty of laughs.",
+   "description": "Mason Dorow tattoos black & gray, custom script and cover-ups at Borrowed Time Fine Art Gallery in McKinney, TX. See his portfolio and book online.",
+   "instagram": "",
+   "stats": [
+    {
+     "value": "count:all",
+     "label": "pieces in the portfolio"
+    },
+    {
+     "value": "~6",
+     "label": "years tattooing"
+    },
+    {
+     "value": "count:tag:script",
+     "label": "custom script pieces"
+    }
+   ],
+   "fan": [
+    {
+     "photo": "mason/mason_guilty_script_eye.jpg",
+     "label": "Script"
+    },
+    {
+     "photo": "mason/mason_samurai_hannya_color.jpg",
+     "label": "Color"
+    },
+    {
+     "photo": "mason/mason_christ_portrait.jpg",
+     "label": "Realism"
+    }
+   ],
+   "strip": [
+    {
+     "type": "photo",
+     "photo": "mason/mason_mad_hatter_portrait.jpg"
+    },
+    {
+     "type": "photo",
+     "photo": "mason/mason_back_script.jpg"
+    },
+    {
+     "type": "photo",
+     "photo": "mason/mason_gas_mask_alexis.jpg"
+    },
+    {
+     "type": "photo",
+     "photo": "mason/mason_weeping_woman_realism.jpg"
+    },
+    {
+     "type": "photo",
+     "photo": "mason/mason_raccoon_trashcan.jpg"
+    },
+    {
+     "type": "photo",
+     "photo": "mason/mason_brush_script_cross.jpg"
+    },
+    {
+     "type": "photo",
+     "photo": "mason/mason_grim_reaper_sleeve.jpg"
+    },
+    {
+     "type": "photo",
+     "photo": "mason/mason_slumerica_sleeve_a.jpg"
+    }
+   ],
+   "reviews": [],
+   "about": {
+    "photo": "images/web/mason_portrait.jpg",
+    "alt": "Mason Dorow at work",
+    "quote": "Mason has nearly six years of professional experience, and tattooing is more than a career for him: it's his passion and his craft.",
+    "more": "Expect precision, creativity and quality, plus great conversation and a relaxed atmosphere where you can feel comfortable being yourself. Whether you want a bold statement piece or something simple and meaningful, Mason is ready to bring your vision to life."
+   },
+   "specialties": [
+    {
+     "title": "Black & gray",
+     "text": "High-contrast work with serious depth"
+    },
+    {
+     "title": "Custom script",
+     "text": "Lettering tailored to your piece"
+    },
+    {
+     "title": "Cover-ups",
+     "text": "Giving existing tattoos a fresh start"
+    }
+   ],
+   "awards": [],
+   "beforeAfter": [],
+   "videos": []
+  }
+ }
+}

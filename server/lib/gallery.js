@@ -12,10 +12,12 @@ const { readJSON, writeJSON } = require('./store');
 const KEEP_BACKUPS = 30;
 
 class Gallery {
-  constructor(file, backupDir = null, now = Date.now) {
+  // Also used for pages.json (name 'pages'); `name` prefixes the daily backups.
+  constructor(file, backupDir = null, now = Date.now, name = 'gallery') {
     this.file = file;
     this.backupDir = backupDir;
     this.now = now;
+    this.name = name;
   }
 
   read() {
@@ -29,11 +31,12 @@ class Gallery {
   write(g) {
     if (this.backupDir && fs.existsSync(this.file)) {
       const day = new Date(this.now()).toISOString().slice(0, 10);
-      const backup = path.join(this.backupDir, `gallery-${day}.json`);
+      const backup = path.join(this.backupDir, `${this.name}-${day}.json`);
       if (!fs.existsSync(backup)) {
         fs.mkdirSync(this.backupDir, { recursive: true });
         fs.copyFileSync(this.file, backup);
-        const old = fs.readdirSync(this.backupDir).filter(f => /^gallery-\d{4}-\d\d-\d\d\.json$/.test(f)).sort();
+        const re = new RegExp(`^${this.name}-\\d{4}-\\d\\d-\\d\\d\\.json$`);
+        const old = fs.readdirSync(this.backupDir).filter(f => re.test(f)).sort();
         for (const f of old.slice(0, -KEEP_BACKUPS)) fs.rmSync(path.join(this.backupDir, f), { force: true });
       }
     }

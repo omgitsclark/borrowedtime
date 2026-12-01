@@ -42,7 +42,7 @@
       </details>
       <a class="hide-sm" href="#portfolio">Work</a>
       <a class="hide-sm" href="#about">About</a>
-      <a class="hide-sm" href="https://www.instagram.com/borrowed.time.chris/" target="_blank" rel="noopener">Instagram</a>
+      <a class="hide-sm" href="https://www.instagram.com/borrowed.time.chris/" target="_blank" rel="noopener" data-edit="links">Instagram</a>
       <a class="btn btn-primary" href="https://borrowedtimetattoo.simplybook.it/v2" target="_blank" rel="noopener">Book<span class="hide-sm"> Chris</span></a>
     </div>
   </div>
@@ -52,11 +52,11 @@
 <header class="hero">
   <div class="wrap">
     <div>
-      <div class="eyebrow">Realism specialist · Borrowed Time</div>
-      <h1>Chris <em>tattoos.</em></h1>
-      <p class="lede">Art-school trained, and it shows: every line placed with intent, every color packed and blended, every detail exactly how you pictured it.</p>
-      <div class="stats">
-        <div class="stat"><b data-count="all">94</b><span>pieces in the portfolio</span></div>
+      <div class="eyebrow" data-edit="intro">Realism specialist · Borrowed Time</div>
+      <h1 data-edit="intro">Chris <em>tattoos.</em></h1>
+      <p class="lede" data-edit="intro">Art-school trained, and it shows: every line placed with intent, every color packed and blended, every detail exactly how you pictured it.</p>
+      <div class="stats" data-edit="stats">
+        <div class="stat"><b data-count="all">107</b><span>pieces in the portfolio</span></div>
         <div class="stat"><b>4</b><span>convention awards</span></div>
         <div class="stat"><b>1st</b><span>place, realism · InkMasters</span></div>
       </div>
@@ -65,7 +65,7 @@
         <a class="btn btn-ghost" href="#portfolio">See the work</a>
       </div>
     </div>
-    <div class="fan">
+    <div class="fan" data-edit="fan">
       <figure><img src="images/thumbs/chris/chris_wolfinsheephide.jpg" alt="Animals tattoo by Chris"><figcaption>Animals</figcaption></figure>
       <figure><img src="images/thumbs/chris/chris_myneighbor.jpg" alt="Characters tattoo by Chris"><figcaption>Characters</figcaption></figure>
       <figure><img src="images/thumbs/chris/chris_mouthbullet.jpg" alt="Color tattoo by Chris"><figcaption>Color</figcaption></figure>
@@ -73,14 +73,14 @@
   </div>
 </header>
 
-<section class="signature" id="work">
+<section class="signature" id="work" data-edit="strip">
   <div class="wrap">
     <div class="head">
       <div><div class="eyebrow">Signature work</div><h2>Start with the best.</h2></div>
       <div class="strip-nav"><button type="button" id="stripPrev" aria-label="Scroll back">←</button><button type="button" id="stripNext" aria-label="Scroll forward">→</button></div>
     </div>
     <div class="strip" id="strip">
-      <figure class="card review wide">
+      <figure class="card review wide" data-slot="0">
         <div class="stars" role="img" aria-label="5 stars">★★★★★</div>
         <blockquote>“Chris did my tattoo and really took his time understanding my story and where I wanted to go with it. A lot of artists try to rush a tattoo, but not Chris. He told me, ‘I want to really give this my all, so let's schedule this so I can take my time and prepare something great for you.’ That meant a lot to me.”</blockquote>
         <figcaption>Evan Williamson · Google review</figcaption>
@@ -101,7 +101,7 @@
   </div>
 </section>
 
-<section class="wall" id="portfolio">
+<section class="wall" id="portfolio" data-edit="photos">
   <div class="wrap">
     <div class="head">
       <div><div class="eyebrow">The portfolio</div><h2>Every piece, on the wall.</h2></div>
@@ -115,16 +115,16 @@
 
 <section class="about" id="about">
   <div class="wrap">
-    <div class="photo"><img src="images/web/chris_awards.jpg" alt="Chris with his InkMasters awards" loading="lazy" decoding="async"></div>
+    <div class="photo" data-edit="about"><img src="images/web/chris_awards.jpg" alt="Chris with his InkMasters awards" loading="lazy" decoding="async"></div>
     <div>
       <div class="eyebrow">About Chris</div>
-      <blockquote>Chris went to art school, then brought all of it to tattooing. He gives every piece his full attention, and it's taken him to the podium four times.</blockquote>
-      <div class="tiles">
+      <blockquote data-edit="about">Chris went to art school, then brought all of it to tattooing. He gives every piece his full attention, and it's taken him to the podium four times.</blockquote>
+      <div class="tiles" data-edit="awards">
         <div class="gold"><b>1</b><span>First place</span></div>
         <div class="silver"><b>3</b><span>Second place</span></div>
       </div>
-      <p class="more-bio">Every line expertly placed, every color packed and blended, every detail exactly how you want it.</p>
-      <details>
+      <p class="more-bio" data-edit="about">Every line expertly placed, every color packed and blended, every detail exactly how you want it.</p>
+      <details data-edit="awards">
         <summary>See all 4 awards ↓</summary>
         <ul>
           <li>1st · Realistic · InkMasters Killeen</li>
@@ -179,7 +179,7 @@
 <script src="js/artist.js?v=3"></script>
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
-BTArtist({ artist: 'chris', featured: ['chris/chris_traditional_tiger.jpg', 'chris/chris_skull_indian.jpg', 'chris/chris_spiritedaway.jpg', 'chris/chris_skullraven.jpg', 'chris/chris_frog_mushroom.jpg', 'chris/chis_owl.jpg', 'chris/chris_pikachu.jpg', 'chris/chris_snorlax.jpg'] });
+BTArtist({ artist: "chris", featured: ["chris/chris_traditional_tiger.jpg","chris/chris_skull_indian.jpg","chris/chris_spiritedaway.jpg","chris/chris_skullraven.jpg","chris/chris_frog_mushroom.jpg","chris/chis_owl.jpg","chris/chris_pikachu.jpg","chris/chris_snorlax.jpg"] });
 </script>
 </body>
 </html>

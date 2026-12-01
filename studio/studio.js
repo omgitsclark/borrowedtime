@@ -3,6 +3,8 @@
 (function () {
   const view = document.getElementById('view');
   const loading = document.getElementById('loading');
+  const tabs = document.getElementById('tabs');
+  let editor = null; // the page editor (editor.js), made once the helpers below exist
 
   // h('p', { class: 'x' }, 'text', child, ...) builds an element; text is never parsed as HTML.
   function h(tag, attrs, ...children) {
@@ -42,6 +44,7 @@
     const focus = view.querySelector('[autofocus]');
     if (focus) focus.focus();
     window.scrollTo(0, 0);
+    if (editor) editor.renderTabs(tabs);
   }
 
   function message() {
@@ -68,6 +71,7 @@
   }
 
   async function start() {
+    if (editor) editor.close();
     try {
       route(await api('GET', 'status'));
     } catch (err) {
@@ -304,7 +308,7 @@
       ctx.asAdmin
         ? h('p', null, h('button', { class: 'link', onclick: adminView }, '← Admin'))
         : null,
-      h('h1', null, ctx.asAdmin ? `${data.artist.name}'s photos` : `Hi, ${data.artist.name}`),
+      h('h1', null, ctx.asAdmin ? `${data.artist.name}'s photos` : 'Your photos'),
       h('p', { class: 'muted' }, `${n} photo${n === 1 ? '' : 's'} on ${ctx.asAdmin ? 'their' : 'your'} page. `,
         h('a', { href: `/${data.artist.page}`, target: '_blank', rel: 'noopener' }, 'See the page')),
       h('div', { class: 'stack' },
@@ -320,7 +324,6 @@
         onclick: () => photoView(ctx, p.id),
       }, thumbImg(p.file, ''), p.before ? h('span', { class: 'badge' }, 'Before/after') : null,
       p.tags.length ? null : h('span', { class: 'badge warn' }, 'No styles')))),
-      ctx.asAdmin ? null : signOutButtons(),
     );
   }
 
@@ -482,12 +485,13 @@
   }
 
   function artistView(me) {
-    return photosView(me.id, false);
+    return editor.open(me.id, false);
   }
 
   // ----- Admin -----
 
   async function adminView() {
+    editor.close();
     let artists;
     try {
       artists = await api('GET', 'admin/artists');
@@ -498,7 +502,7 @@
     }
     show(
       h('h1', null, 'Admin'),
-      h('p', { class: 'muted' }, 'Give each artist a PIN so they can log in and manage their photos.'),
+      h('p', { class: 'muted' }, 'Give each artist a PIN so they can log in, edit their page and manage their photos.'),
       h('h2', null, 'Artists'),
       artists.map(artistCard),
       h('h2', null, 'Admin password'),
@@ -527,14 +531,16 @@
       a.hasPin ? 'Has a PIN' : h('span', { class: 'warn' }, 'No PIN yet (can\'t log in)'),
       a.lockedFor ? h('span', { class: 'warn' }, `Locked out for ${a.lockedFor}`) : null,
       a.signedIn ? `Signed in on ${a.signedIn} device${a.signedIn === 1 ? '' : 's'}` : null,
+      a.pageEdited ? `Page changed by ${a.pageEdited.by} ${editor.ago(a.pageEdited.at)}` : null,
     ].filter(Boolean);
 
     return h('div', { class: 'card' },
       h('div', { class: 'card-title' }, a.name, h('span', { class: 'muted', style: 'font-size: 0.9rem; font-weight: 400' }, `${a.photos} photos`)),
       h('p', { class: 'facts' }, facts.flatMap((f, i) => (i ? [' · ', f] : [f]))),
       h('div', { class: 'actions' },
-        h('button', { class: 'btn small', onclick: () => panel.replaceChildren(pinPanel(a, panel)) }, a.hasPin ? 'New PIN' : 'Set PIN'),
-        h('button', { class: 'btn small secondary', onclick: () => photosView(a.id, true) }, 'Photos'),
+        h('button', { class: 'btn small', onclick: () => editor.open(a.id, true) }, 'Edit page'),
+        h('button', { class: 'btn small secondary', onclick: () => editor.open(a.id, true, 'photos') }, 'Photos'),
+        h('button', { class: 'btn small secondary', onclick: () => panel.replaceChildren(pinPanel(a, panel)) }, a.hasPin ? 'New PIN' : 'Set PIN'),
         a.lockedFor ? act('Unlock', 'unlock') : null,
         a.signedIn ? act('Sign out', 'sign-out', { confirm: `Sign ${a.name} out on every device?` }) : null,
         a.hasPin ? act('Remove login', 'remove-pin', { danger: true, confirm: `Remove ${a.name}'s PIN? They won't be able to log in until you set a new one.` }) : null,
@@ -735,5 +741,6 @@
     return form;
   }
 
+  editor = window.BTEditor({ h, api, show, message, prepare, sendPhoto, thumbImg, photosView, start, adminView, signOutButtons });
   start();
 })();

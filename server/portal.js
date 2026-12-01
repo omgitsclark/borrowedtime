@@ -1,9 +1,12 @@
-// Artist portal service: artists log in with a PIN and manage their gallery photos.
+// Artist portal service: artists log in with a PIN and manage their gallery photos and their page.
 // Runs under systemd (borrowedtime-portal.service) on 127.0.0.1; Apache passes /studio/api/ to it.
 //
 // Everything it writes lives in DATA_DIR (/var/lib/borrowedtime), outside the git checkout so
 // the auto-deploy's `git pull` never touches it:
 //   gallery.json        the live gallery list (Apache serves it as /data/gallery.json)
+//   pages.json          what artists wrote on their pages (headline, bio, picks...); not served
+//   pages/<page>.html   the finished artist pages, rendered from both; Apache serves these
+//   page-history.json   recent page edits, for undo; not served
 //   uploads/<artist>/   uploaded photos (served as /images/uploads/...)
 //   thumbs/<artist>/    their thumbnails (served as /images/thumbs/uploads/...)
 //   private/            PIN and password hashes, sessions, login lockouts; never served
@@ -17,6 +20,8 @@ const { Lockout } = require('./lib/lockout');
 const { Accounts, Sessions, pinProblem, randomPin, passwordProblem } = require('./lib/auth');
 const { Gallery, GalleryError, artistPhotos, findPhoto, cleanTags, setTags, addPhoto, reorder, removePhoto } = require('./lib/gallery');
 const { savePhoto, ImageError } = require('./lib/images');
+const { PageError, ARTIST_SECTIONS, ADMIN_SECTIONS, applyChange, sectionValue, render, countChoices, SMALL } = require('./lib/pages');
+const { readJSON, writeJSON } = require('./lib/store');
 
 const PORT = Number(process.env.PORT) || 8800;
 const HOST = process.env.HOST || '127.0.0.1';
@@ -24,6 +29,10 @@ const DATA_DIR = process.env.PORTAL_DATA_DIR || '/var/lib/borrowedtime';
 const SITE_DIR = process.env.PORTAL_SITE_DIR || path.join(__dirname, '..');
 
 const GALLERY = path.join(DATA_DIR, 'gallery.json');
+const PAGES = path.join(DATA_DIR, 'pages.json');
+const PAGES_DIR = path.join(DATA_DIR, 'pages');
+const HISTORY = path.join(DATA_DIR, 'page-history.json');
+const KEEP_HISTORY = 40; // edits remembered per artist
 const PRIVATE = path.join(DATA_DIR, 'private');
 const SETUP_CODE = path.join(PRIVATE, 'setup-code');
 const COOKIE = 'bt_session';
@@ -33,7 +42,7 @@ const DELETED = path.join(DATA_DIR, 'deleted');
 const KEEP_DELETED_DAYS = 30;
 
 function setup() {
-  for (const dir of ['uploads', 'thumbs', 'backups', 'deleted']) fs.mkdirSync(path.join(DATA_DIR, dir), { recursive: true });
+  for (const dir of ['uploads', 'thumbs', 'backups', 'deleted', 'pages']) fs.mkdirSync(path.join(DATA_DIR, dir), { recursive: true });
   fs.mkdirSync(PRIVATE, { recursive: true, mode: 0o700 });
   fs.chmodSync(PRIVATE, 0o700);
   // First start: the site's copy of the gallery list becomes the live one. After that the
@@ -43,6 +52,21 @@ function setup() {
     JSON.parse(fs.readFileSync(seed, 'utf8')); // refuse to start from a broken file
     fs.copyFileSync(seed, GALLERY);
     console.log(`portal: created ${GALLERY} from ${seed}`);
+  }
+  // Same for the page content. An artist added to the gallery later gets a page entry here once
+  // the repo's pages.json has one.
+  const seedPages = readJSON(path.join(SITE_DIR, 'data', 'pages.json'), null) || { version: 1, shop: {}, artists: {} };
+  if (!fs.existsSync(PAGES)) {
+    writeJSON(PAGES, seedPages, 0o644);
+    console.log(`portal: created ${PAGES}`);
+  } else {
+    const live = JSON.parse(fs.readFileSync(PAGES, 'utf8'));
+    const missing = Object.keys(seedPages.artists).filter(id => !live.artists[id]);
+    if (missing.length) {
+      for (const id of missing) live.artists[id] = seedPages.artists[id];
+      writeJSON(PAGES, live, 0o644);
+      console.log(`portal: added page content for ${missing.join(', ')}`);
+    }
   }
 }
 
@@ -188,6 +212,28 @@ function createApp() {
   const sessions = new Sessions(PRIVATE);
   const gallery = new Gallery(GALLERY, path.join(DATA_DIR, 'backups'));
   const readGallery = () => gallery.read();
+  const pages = new Gallery(PAGES, path.join(DATA_DIR, 'backups'), Date.now, 'pages');
+
+  // Writes an artist's finished page. Called after anything that changes what it shows: page
+  // edits, and photo changes (counts, hero photos and strip picks follow the gallery).
+  function renderPage(artistId) {
+    const g = readGallery();
+    const artist = g.artists.find(a => a.id === artistId);
+    const doc = pages.read();
+    if (!artist || !doc.artists[artistId] || !/^[a-z0-9-]+\.html$/.test(artist.page)) return;
+    try {
+      const html = render(doc, g, artistId);
+      const file = path.join(PAGES_DIR, artist.page);
+      const tmp = `${file}.${process.pid}.tmp`;
+      fs.writeFileSync(tmp, html, { mode: 0o644 });
+      fs.renameSync(tmp, file);
+    } catch (err) {
+      // The last good page stays up; the repo copy is the fallback if there is none.
+      console.error(`portal: could not render ${artist.page}: ${err.stack}`);
+    }
+  }
+  // Every start renders all pages, so a template change in a deploy reaches them all.
+  for (const a of readGallery().artists) renderPage(a.id);
   ensureSetupCode(accounts);
   pruneDeleted();
 
@@ -218,7 +264,7 @@ function createApp() {
     const who = me(req);
     if (!who) throw new HttpError(401, 'Please log in again.');
     const id = who.role === 'artist' ? who.id : String(artistId || '');
-    if (who.role === 'artist' && artistId && artistId !== who.id) throw new HttpError(403, 'You can only change your own photos.');
+    if (who.role === 'artist' && artistId && artistId !== who.id) throw new HttpError(403, 'You can only change your own page and photos.');
     return findArtist(id);
   }
 
@@ -226,7 +272,7 @@ function createApp() {
     const who = me(req);
     if (!who) throw new HttpError(401, 'Please log in again.');
     const photo = findPhoto(readGallery(), String(id || ''));
-    if (who.role === 'artist' && photo.artist !== who.id) throw new HttpError(403, 'You can only change your own photos.');
+    if (who.role === 'artist' && photo.artist !== who.id) throw new HttpError(403, 'You can only change your own page and photos.');
     return photo;
   }
 
@@ -238,6 +284,59 @@ function createApp() {
       tags: g.tags.map(t => ({ id: t.id, label: t.label, studio: Boolean(g.studio[t.id]) })),
       photos: artistPhotos(g, artistId).map(p => ({ id: p.id, file: p.file, tags: p.tags, before: p.before || null, refs: p.refs || {} })),
     };
+  }
+
+  // ----- Pages -----
+
+  function countLabels(g) {
+    return countChoices({ tags: g.tags }).map(value => {
+      if (value === 'count:all') return { value, label: 'Number of photos (counts itself)' };
+      if (value === 'count:awards') return { value, label: 'Number of awards (counts itself)' };
+      const t = g.tags.find(x => `count:tag:${x.id}` === value);
+      return { value, label: `Number of ${t.label} photos (counts itself)` };
+    });
+  }
+
+  function history(artistId) {
+    return readJSON(HISTORY, {})[artistId] || [];
+  }
+
+  function remember(artistId, who, entry) {
+    const all = readJSON(HISTORY, {});
+    const list = all[artistId] || [];
+    list.push({ id: crypto.randomBytes(6).toString('hex'), at: new Date().toISOString(), by: who.name, ...entry });
+    all[artistId] = list.slice(-KEEP_HISTORY);
+    writeJSON(HISTORY, all, 0o600);
+  }
+
+  function pageInfo(artistId, who) {
+    const g = readGallery();
+    const artist = g.artists.find(a => a.id === artistId);
+    const content = pages.read().artists[artistId];
+    if (!content) throw new HttpError(404, "This artist doesn't have a page to edit yet.");
+    const photos = artistPhotos(g, artistId);
+    return {
+      artist: { id: artist.id, name: artist.name, page: artist.page },
+      role: who.role,
+      sections: who.role === 'admin' ? [...ARTIST_SECTIONS, ...ADMIN_SECTIONS] : ARTIST_SECTIONS,
+      content,
+      photos: photos.map(p => ({ id: p.id, file: p.file, tags: p.tags, before: p.before || null })),
+      tags: g.tags.map(t => ({ id: t.id, label: t.label })),
+      counts: countLabels(g),
+      small: photos.length < SMALL,
+      history: history(artistId).slice().reverse().slice(0, 20).map(h => ({
+        id: h.id, at: h.at, by: h.by, section: h.section, undo: Boolean(h.undo),
+        canUndo: who.role === 'admin' || ARTIST_SECTIONS.includes(h.section),
+      })),
+    };
+  }
+
+  // Sections whose change can also drop cards from the strip; undoing one puts the strip back too.
+  const TOUCHES_STRIP = ['beforeAfter', 'reviews', 'videos'];
+
+  function restoreSection(content, section, value) {
+    if (['intro', 'links', 'identity'].includes(section)) Object.assign(content, value);
+    else content[section] = value;
   }
 
   function logIn(res, account, body) {
@@ -326,6 +425,7 @@ function createApp() {
           lockedFor: lock.ok ? null : waitText(lock.retryAfter),
           signedIn: sessions.count(`artist:${a.id}`),
           photos: g.photos.filter(p => p.artist === a.id).length,
+          pageEdited: (({ at, by } = {}) => (at ? { at, by } : null))(history(a.id).slice(-1)[0]),
         };
       });
     },
@@ -358,7 +458,18 @@ function createApp() {
         throw err;
       }
       console.log(`portal: ${artist.id} uploaded ${file}`);
+      renderPage(artist.id);
       return photoList(artist.id);
+    },
+
+    // A new portrait for the artist's "About" section. Returns its address; saving the about
+    // section with it is what puts it on the page. ?artist= (admin only)
+    'POST /studio/api/page/portrait': async (req, url, buf) => {
+      const artist = actingArtist(req, url.searchParams.get('artist'));
+      const file = newUploadName(artist.id, '-portrait');
+      await savePhoto(buf, path.join(DATA_DIR, file));
+      console.log(`portal: ${artist.id} uploaded a portrait ${file}`);
+      return { photo: `images/${file}` };
     },
 
     // The "before" shot for a photo (a cover-up's old tattoo). ?id=<photo id>
@@ -379,6 +490,7 @@ function createApp() {
       }
       retire(old);
       console.log(`portal: ${photo.artist} added a before photo to ${photo.id}`);
+      renderPage(photo.artist);
       return photoList(photo.artist);
     },
   };
@@ -390,6 +502,7 @@ function createApp() {
     'POST /studio/api/photos/tags': (req, res, body) => {
       const photo = ownPhoto(req, body.id);
       gallery.change(g => setTags(g, photo.id, body.tags));
+      renderPage(photo.artist);
       return photoList(photo.artist);
     },
 
@@ -397,6 +510,7 @@ function createApp() {
     'POST /studio/api/photos/order': (req, res, body) => {
       const artist = actingArtist(req, body.artist);
       gallery.change(g => reorder(g, artist.id, body.ids));
+      renderPage(artist.id);
       return photoList(artist.id);
     },
 
@@ -409,7 +523,62 @@ function createApp() {
         delete p.before;
       });
       retire(old);
+      renderPage(photo.artist);
       return photoList(photo.artist);
+    },
+
+    // The artist's page: everything the editor needs. ?artist= is only for the admin.
+    'GET /studio/api/page': (req, res, body, url) => {
+      const artist = actingArtist(req, url.searchParams.get('artist'));
+      return pageInfo(artist.id, me(req));
+    },
+
+    // Save one section of the page: { artist (admin only), section, value }. Goes live at once.
+    'POST /studio/api/page': (req, res, body) => {
+      const artist = actingArtist(req, body.artist);
+      const who = me(req);
+      const section = String(body.section || '');
+      const g = readGallery();
+      const ctx = {
+        artistId: artist.id,
+        photos: artistPhotos(g, artist.id),
+        tags: g.tags,
+        portraitExists: f => fs.existsSync(path.join(DATA_DIR, f.slice('images/'.length))),
+      };
+      let entry;
+      pages.change(doc => {
+        const content = doc.artists[artist.id];
+        if (!content) throw new HttpError(404, "This artist doesn't have a page to edit yet.");
+        const next = applyChange(content, section, body.value, ctx, who.role);
+        entry = { section, before: sectionValue(content, section), after: sectionValue(next, section) };
+        if (TOUCHES_STRIP.includes(section)) entry.strip = content.strip;
+        doc.artists[artist.id] = next;
+      });
+      remember(artist.id, who, entry);
+      renderPage(artist.id);
+      console.log(`portal: ${who.name} changed ${artist.id}'s ${section}`);
+      return pageInfo(artist.id, who);
+    },
+
+    // Put a section back the way it was before one of the remembered changes: { artist, id }.
+    'POST /studio/api/page/undo': (req, res, body) => {
+      const artist = actingArtist(req, body.artist);
+      const who = me(req);
+      const h = history(artist.id).find(x => x.id === body.id);
+      if (!h) throw new HttpError(404, 'That change is no longer in the history.');
+      if (who.role !== 'admin' && !ARTIST_SECTIONS.includes(h.section)) throw new HttpError(403, 'Only the shop can undo that.');
+      let entry;
+      pages.change(doc => {
+        const content = doc.artists[artist.id];
+        entry = { section: h.section, before: sectionValue(content, h.section), after: h.before, undo: h.id };
+        if (h.strip) entry.strip = content.strip;
+        restoreSection(content, h.section, h.before);
+        if (h.strip) content.strip = h.strip;
+      });
+      remember(artist.id, who, entry);
+      renderPage(artist.id);
+      console.log(`portal: ${who.name} undid a change to ${artist.id}'s ${h.section}`);
+      return pageInfo(artist.id, who);
     },
 
     'POST /studio/api/photos/delete': (req, res, body) => {
@@ -419,6 +588,7 @@ function createApp() {
       retire(removed.before);
       pruneDeleted();
       console.log(`portal: ${photo.artist}'s photo ${photo.id} was deleted`);
+      renderPage(photo.artist);
       return photoList(photo.artist);
     },
   });
@@ -483,7 +653,7 @@ function createApp() {
     } catch (err) {
       if (err instanceof HttpError) {
         if (!res.headersSent) send(res, err.status, { error: err.message, ...err.extra });
-      } else if (err instanceof GalleryError || err instanceof ImageError) {
+      } else if (err instanceof GalleryError || err instanceof ImageError || err instanceof PageError) {
         if (!res.headersSent) send(res, 400, { error: err.message });
       } else {
         console.error(`portal: ${req.method} ${req.url} failed: ${err.stack}`);
