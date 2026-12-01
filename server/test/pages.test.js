@@ -152,6 +152,14 @@ test("artists can only use their own photos, edit their own page, and can't touc
   // The admin's undo brings the review back into the strip where it was.
   const back = await admin.post('/studio/api/page/undo', { artist: 'dexter', id: h.id });
   assert.deepStrictEqual(back.body.content.strip[0], { type: 'review', id: 'r1' });
+  // Undoing an older strip change after the review is gone again leaves the missing card out,
+  // so the strip can still be saved.
+  const stripSave = await dexter.post('/studio/api/page', { section: 'strip', value: back.body.content.strip });
+  await admin.post('/studio/api/page', { artist: 'dexter', section: 'reviews', value: [] });
+  const old = await dexter.post('/studio/api/page/undo', { id: stripSave.body.history[0].id });
+  assert.strictEqual(old.status, 200, JSON.stringify(old.body));
+  assert.ok(!old.body.content.strip.some(s => s.type === 'review'));
+  assert.strictEqual((await dexter.post('/studio/api/page', { section: 'strip', value: old.body.content.strip })).status, 200);
 });
 
 test('strip, before/after and awards: checked, rendered in order', async t => {
@@ -222,4 +230,19 @@ test('render() tolerates missing pieces: deleted strip photos, unknown cards', (
   const html = P.render(doc, seedGallery(), 'dexter');
   assert.match(html, /<figure class="card review wide" data-slot="0">/); // slots count only what's left
   assert.match(html, /featured: \[\]/);
+});
+
+test('an automatic count of zero is left off the page', () => {
+  const { render } = require('../lib/pages');
+  const doc = { shop: { book: 'https://book', consult: 'https://c' }, artists: { a: {
+    title: 'T', headline: ['A', ''], short: 'A', lede: 'L', description: 'd'.repeat(60), instagram: '',
+    stats: [{ value: 'count:all', label: 'pieces' }, { value: 'count:awards', label: 'awards' }, { value: '4+', label: 'years' }],
+    fan: [], strip: [], reviews: [], about: { photo: 'images/x.jpg', alt: 'x', quote: 'q', more: '' },
+    specialties: [], awards: [], beforeAfter: [], videos: [],
+  } } };
+  const gallery = { artists: [{ id: 'a', name: 'A', page: 'a.html' }], tags: [], photos: [{ id: 'a/1.jpg', file: 'a/1.jpg', artist: 'a', tags: [] }] };
+  const html = render(doc, gallery, 'a');
+  assert.match(html, /<span>pieces<\/span>/);
+  assert.match(html, /<span>years<\/span>/);
+  assert.doesNotMatch(html, /<span>awards<\/span>/);
 });
